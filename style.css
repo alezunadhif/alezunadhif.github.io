@@ -355,6 +355,45 @@ a:focus-visible {
   font-style: italic;
 }
 
+.writing h3 a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.writing h3 a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Small CV download under the intro */
+
+.cv-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--fg-2);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.cv-link span {
+  color: var(--muted);
+}
+
+.cv-link:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+  text-decoration: none;
+}
+
 .writing p {
   margin: 0;
   max-width: 36rem;
@@ -510,6 +549,100 @@ a:focus-visible {
   margin-bottom: 0;
 }
 
+/* Book page */
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+.book-actions a {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--fg-2);
+  text-decoration: none;
+}
+
+.book-actions a:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.reader {
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.pdf {
+  display: block;
+  width: 100%;
+  height: 78vh;
+  min-height: 480px;
+  border: 0;
+}
+
+.pdf-fallback {
+  margin: 0;
+  padding: 2rem;
+  font-size: 1rem;
+  color: var(--fg-2);
+}
+
+.reader-note {
+  margin: 0 0 4rem;
+  max-width: 44rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+}
+
+.book-contents {
+  margin: 0 0 1rem;
+}
+
+.book-contents h2 {
+  margin: 0 0 1rem;
+  color: var(--fg);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.toc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem;
+}
+
+.toc .pg {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Small screens */
 
 @media (max-width: 40rem) {
@@ -550,6 +683,15 @@ a:focus-visible {
   .facts {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .pdf {
+    height: 70vh;
+    min-height: 420px;
+  }
+
+  .toc {
+    grid-template-columns: 1fr;
   }
 
   .contact dt,

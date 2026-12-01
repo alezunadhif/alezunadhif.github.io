@@ -10,15 +10,17 @@ Hand-written HTML and CSS. No JavaScript, no build step, no framework. The only 
 
 ```
 index.html                  Homepage: work, experience, education, stack, writing, contact
+book/index.html             Book reader and contents
 style.css                   All styles
+assets/cv.pdf               CV served by the download button
 assets/favicon.svg          Typographic favicon
+assets/book/*.pdf           The full book
 assets/work/*.webp          Project screenshots
 work/adatan/index.html      Project pages
 work/quraniy/index.html
 work/jayyid/index.html
 work/akhbar-lakum/index.html
 work/id-notes/index.html
-work/portfolio-v1/index.html
 ```
 
 ## Local preview
