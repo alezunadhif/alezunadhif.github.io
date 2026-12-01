@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ID-Notes · Alezuna Nadhif Pohan</title>
-<meta name="description" content="ID-Notes, a Laravel note-taking app with accounts and search. Laravel, MySQL and Bootstrap.">
+<meta name="description" content="ID-Notes, a note-taking web app built with Laravel and MySQL.">
 <link rel="canonical" href="https://alezunadhif.github.io/work/id-notes/">
 <meta name="theme-color" content="#15120e">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -42,18 +42,23 @@
       <dd><a href="https://github.com/alezunadhif/ID-Notes" target="_blank" rel="noopener noreferrer">github.com/alezunadhif/ID-Notes</a></dd>
     </dl>
 
+    <figure class="shot">
+      <img src="../../assets/work/id-notes.webp" width="1600" height="901" loading="lazy" decoding="async" alt="ID-Notes in a browser: the note list and editor.">
+      <figcaption>Notes in the browser, 2023.</figcaption>
+    </figure>
+
     <div class="prose">
-      <!-- Placeholder copy. Replace before publishing. -->
-      <h2>The problem</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <h2>Why it exists</h2>
+      <p>ID-Notes started as practice for the parts of Laravel a tutorial usually skips: session authentication, per-user data, form handling and search on top of a relational schema. It stayed small on purpose.</p>
 
       <h2>What I built</h2>
-      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-      <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+      <p>Registration, login and logout; create, edit and delete notes; search across titles and note text; and a profile page. The note list, edit form and delete action filter by the signed-in user, so another account cannot reach a note by changing the ID. The profile page validates name, email and an optional new password.</p>
+
+      <h2>How it works</h2>
+      <p>Laravel 10 on PHP 8.1, MySQL and Blade templates with Bootstrap. Vite builds the frontend assets. The notes table stores user_id, title, note and timestamps, with a foreign key to users. Controllers check the session before every action. Search requires at least three characters and runs a LIKE query against title and note.</p>
 
       <h2>What I would change</h2>
-      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+      <p>The update path should filter by user_id the way the other note actions do, ideally through a policy or a query scope. Validation in NotesController is thin compared with ProfileController; form requests would make both consistent. Pagination and a set of feature tests around ownership are the next items.</p>
     </div>
 
     <div class="article-footer">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adatan · Alezuna Nadhif Pohan</title>
-<meta name="description" content="Adatan, an offline habit tracker for Android. Flutter, Dart and SQLite.">
+<meta name="description" content="Adatan, an offline habit tracker for Android built with Flutter and SQLite.">
 <link rel="canonical" href="https://alezunadhif.github.io/work/adatan/">
 <meta name="theme-color" content="#15120e">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -42,18 +42,26 @@
       <dd><a href="https://github.com/alezunadhif/Adatan-v2" target="_blank" rel="noopener noreferrer">github.com/alezunadhif/Adatan-v2</a></dd>
     </dl>
 
+    <figure class="shot">
+      <img src="../../assets/work/adatan.webp" width="1600" height="1071" loading="lazy" decoding="async" alt="Adatan on Android: today's habit list, the history heatmap and the settings screen.">
+      <figcaption>Today, history and settings on Android, 2026.</figcaption>
+    </figure>
+
     <div class="prose">
-      <!-- Placeholder copy. Replace before publishing. -->
-      <h2>The problem</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <h2>Why it exists</h2>
+      <p>Most habit trackers treat an account and a sync server as minimum requirements. Adatan starts from the opposite assumption: the data belongs on the phone, and nothing leaves it unless the user exports it. A new install contains zero habits and an empty state, not a preset routine.</p>
+      <p>That constraint shapes the whole app. There is no sign-up, no user profile and no analytics. Backup is a file the user controls, optionally encrypted with a password of their choosing.</p>
 
       <h2>What I built</h2>
-      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-      <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+      <p>The daily screen groups habits by morning, midday and evening. Each row has a checkbox, the scheduled time and an optional note. A target card counts down to a date the user names, or hides itself when no target exists. Recovery mode lowers the intensity for a single day without erasing checks that are already there.</p>
+      <p>History shows the current streak, monthly consistency, active days and a heatmap with one dot per day. A separate insight line finds the weakest weekday instead of averaging it away. Backups export as plain JSON or as an AES-256 encrypted file, and both import inside one SQLite transaction.</p>
+
+      <h2>How it works</h2>
+      <p>Flutter 3.50 and Dart 3, with a single SQLite database. Models are plain Dart classes with manual toMap and fromMap methods; the project avoids build_runner, freezed, json_serializable and isar. Notifications are local, one weekly schedule per habit and weekday, with a fallback to inexact alarms when Android denies exact alarms.</p>
+      <p>The encrypted backup derives a key with PBKDF2-HMAC-SHA256, encrypts with AES-256-CBC and appends a MAC. The interface is Indonesian, while code identifiers and file names are English.</p>
 
       <h2>What I would change</h2>
-      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+      <p>Adatan is Android only. The notification service is a no-op on other platforms, so an iOS release would need its own scheduling code. Editing a habit sits behind a long press on its card; the management screen covers the same work, so the long press is a shortcut rather than the only path. I would make that easier to find in the next version.</p>
     </div>
 
     <div class="article-footer">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akhbar Lakum · Alezuna Nadhif Pohan</title>
-<meta name="description" content="Akhbar Lakum, a news reader for Antara, CNN and CNBC. Kotlin and Retrofit.">
+<meta name="description" content="Akhbar Lakum, a news reader for Antara, CNBC and CNN Indonesia.">
 <link rel="canonical" href="https://alezunadhif.github.io/work/akhbar-lakum/">
 <meta name="theme-color" content="#15120e">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -35,25 +35,30 @@
 
     <dl class="facts">
       <dt>Stack</dt>
-      <dd>Kotlin, Retrofit, Moshi</dd>
+      <dd>Kotlin, Retrofit, Gson</dd>
       <dt>Year</dt>
       <dd>2023</dd>
       <dt>Code</dt>
       <dd><a href="https://github.com/alezunadhif/AkhbarLakumv2" target="_blank" rel="noopener noreferrer">github.com/alezunadhif/AkhbarLakumv2</a></dd>
     </dl>
 
+    <figure class="shot">
+      <img src="../../assets/work/akhbar-lakum.webp" width="1600" height="1071" loading="lazy" decoding="async" alt="Akhbar Lakum on Android: a news feed and an article opened from it.">
+      <figcaption>A feed and an article on Android, 2023.</figcaption>
+    </figure>
+
     <div class="prose">
-      <!-- Placeholder copy. Replace before publishing. -->
-      <h2>The problem</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <h2>Why it exists</h2>
+      <p>Following Antara, CNBC Indonesia and CNN Indonesia usually means three apps or three browser tabs. Akhbar Lakum puts the three feeds under one bottom navigation bar and keeps each outlet one tap away.</p>
 
       <h2>What I built</h2>
-      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-      <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+      <p>Nine category feeds: politik, hukum and ekonomi from Antara; syariah, tech and lifestyle from CNBC; nasional, internasional and hiburan from CNN. Every card carries the thumbnail, title and publish date from the feed. Tapping a card opens the original article in a WebView, so the source keeps its own layout and images.</p>
+
+      <h2>How it works</h2>
+      <p>Kotlin with a single Activity, a Navigation Component host and one fragment per source. Retrofit and Gson load the public API at api-berita-indonesia.vercel.app. A ViewModel and repository sit between the fragments and the network layer. Article models are Parcelable, so the detail screen receives the item without refetching the feed.</p>
 
       <h2>What I would change</h2>
-      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+      <p>The app has no cache. Every feed refetches when it opens, so a weak connection leaves an empty list. The detail screen also allows mixed content in its WebView, which should be tightened or replaced by a reader view. Next I would add Room, a refresh control and raise targetSdk from 33.</p>
     </div>
 
     <div class="article-footer">

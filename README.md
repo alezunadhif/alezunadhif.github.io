@@ -12,6 +12,7 @@ Hand-written HTML and CSS. No JavaScript, no build step, no framework. The only 
 index.html                  Homepage: work, experience, education, stack, writing, contact
 style.css                   All styles
 assets/favicon.svg          Typographic favicon
+assets/work/*.webp          Project screenshots
 work/adatan/index.html      Project pages
 work/quraniy/index.html
 work/jayyid/index.html
