@@ -27,28 +27,3 @@ python3 -m http.server 8000
 ```
 
 Open <http://localhost:8000/>.
-
-## Editing
-
-- Homepage copy lives in `index.html`. Keep the work rows, detail page titles and repository links consistent.
-- Each project page has a real title, lede and facts block. The body under `<div class="prose">` is lorem ipsum and is marked with `<!-- Placeholder copy. Replace before publishing. -->`. Replace those paragraphs before sharing the page.
-- Colors, type and spacing are tokens in `:root` at the top of `style.css`. The palette is a warm near-black, one off-white, one amber accent.
-- Project pages use relative links (`../../index.html`, `../../style.css`), so opening the files directly in a browser also works.
-
-## Deploy
-
-The site is served by GitHub Pages from the `main` branch, repository root.
-
-```bash
-git add .
-git commit -m "content: ..."
-git push
-```
-
-Pages rebuilds on every push. No Actions workflow is involved.
-
-## Conventions
-
-- English copy, sentence case, no em dashes.
-- No analytics, no trackers, no client-side scripts.
-- Every link points to a real page or repository. No placeholder navigation.
