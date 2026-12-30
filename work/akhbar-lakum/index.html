@@ -6,14 +6,15 @@
 <title>Akhbar Lakum · Alezuna Nadhif Pohan</title>
 <meta name="description" content="Akhbar Lakum, a news reader for Antara, CNBC and CNN Indonesia.">
 <link rel="canonical" href="https://alezunadhif.github.io/work/akhbar-lakum/">
-<meta name="theme-color" content="#15120e">
+<meta name="theme-color" content="#0f1012">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&display=swap">
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top">
@@ -49,16 +50,13 @@
 
     <div class="prose">
       <h2>Why it exists</h2>
-      <p>Following Antara, CNBC Indonesia and CNN Indonesia usually means three apps or three browser tabs. Akhbar Lakum puts the three feeds under one bottom navigation bar and keeps each outlet one tap away.</p>
+      <p>Keeping up with Antara, CNBC Indonesia, and CNN Indonesia usually requires juggling three separate apps or browser tabs. Akhbar Lakum consolidates all three outlets behind a single bottom navigation bar so every news stream stays one tap away.</p>
 
       <h2>What I built</h2>
-      <p>Nine category feeds: politik, hukum and ekonomi from Antara; syariah, tech and lifestyle from CNBC; nasional, internasional and hiburan from CNN. Every card carries the thumbnail, title and publish date from the feed. Tapping a card opens the original article in a WebView, so the source keeps its own layout and images.</p>
+      <p>Nine category feeds are organized by publisher: politics, law, and economy from Antara; sharia, tech, and lifestyle from CNBC Indonesia; and national, international, and entertainment from CNN Indonesia. Each list card displays the source thumbnail, headline, and publication date. Selecting a card opens the original article inside an embedded WebView, preserving the publisher's own layout and imagery.</p>
 
       <h2>How it works</h2>
-      <p>Kotlin with a single Activity, a Navigation Component host and one fragment per source. Retrofit and Gson load the public API at api-berita-indonesia.vercel.app. A ViewModel and repository sit between the fragments and the network layer. Article models are Parcelable, so the detail screen receives the item without refetching the feed.</p>
-
-      <h2>What I would change</h2>
-      <p>The app has no cache. Every feed refetches when it opens, so a weak connection leaves an empty list. The detail screen also allows mixed content in its WebView, which should be tightened or replaced by a reader view. Next I would add Room, a refresh control and raise targetSdk from 33.</p>
+      <p>Structured as a single-Activity Kotlin app using a Navigation Component host with one fragment per news outlet. Retrofit and Gson fetch articles from <code>api-berita-indonesia.vercel.app</code>, with a ViewModel and repository separating network calls from the UI. Article models implement <code>Parcelable</code>, passing data directly to the detail screen without issuing a second network request.</p>
     </div>
 
     <div class="article-footer">
@@ -71,5 +69,6 @@
     <p>Hand-written HTML and CSS.</p>
   </footer>
 </div>
+<script src="../../bg.js"></script>
 </body>
 </html>

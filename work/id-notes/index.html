@@ -6,14 +6,15 @@
 <title>ID-Notes · Alezuna Nadhif Pohan</title>
 <meta name="description" content="ID-Notes, a note-taking web app built with Laravel and MySQL.">
 <link rel="canonical" href="https://alezunadhif.github.io/work/id-notes/">
-<meta name="theme-color" content="#15120e">
+<meta name="theme-color" content="#0f1012">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&display=swap">
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top">
@@ -49,16 +50,13 @@
 
     <div class="prose">
       <h2>Why it exists</h2>
-      <p>ID-Notes started as practice for the parts of Laravel a tutorial usually skips: session authentication, per-user data, form handling and search on top of a relational schema. It stayed small on purpose.</p>
+      <p>ID-Notes was built as focused practice for the practical parts of Laravel that introductory tutorials often leave out: session-based authentication, per-user data isolation, validated form handling, and search over a relational schema. The scope stayed intentionally small so every layer remained clear and maintainable.</p>
 
       <h2>What I built</h2>
-      <p>Registration, login and logout; create, edit and delete notes; search across titles and note text; and a profile page. The note list, edit form and delete action filter by the signed-in user, so another account cannot reach a note by changing the ID. The profile page validates name, email and an optional new password.</p>
+      <p>Full account authentication covering registration, login, and logout; note creation, editing, and deletion; keyword search across note titles and bodies; and a profile management page. Listing, edit views, and delete actions filter records by the signed-in user so one account cannot access another user's notes by altering the ID. Profile updates validate name, email, and an optional password change.</p>
 
       <h2>How it works</h2>
-      <p>Laravel 10 on PHP 8.1, MySQL and Blade templates with Bootstrap. Vite builds the frontend assets. The notes table stores user_id, title, note and timestamps, with a foreign key to users. Controllers check the session before every action. Search requires at least three characters and runs a LIKE query against title and note.</p>
-
-      <h2>What I would change</h2>
-      <p>The update path should filter by user_id the way the other note actions do, ideally through a policy or a query scope. Validation in NotesController is thin compared with ProfileController; form requests would make both consistent. Pagination and a set of feature tests around ownership are the next items.</p>
+      <p>Powered by Laravel 10 on PHP 8.1 with MySQL, Blade templates styled with Bootstrap, and Vite for bundling frontend assets. The <code>notes</code> table stores <code>user_id</code>, <code>title</code>, <code>note</code>, and timestamps linked via a foreign key to <code>users</code>. Controllers verify the active session before executing actions, and search enforces a minimum of three characters before running a <code>LIKE</code> query against both title and note content.</p>
     </div>
 
     <div class="article-footer">
@@ -71,5 +69,6 @@
     <p>Hand-written HTML and CSS.</p>
   </footer>
 </div>
+<script src="../../bg.js"></script>
 </body>
 </html>

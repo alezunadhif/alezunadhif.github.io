@@ -6,14 +6,15 @@
 <title>Adatan · Alezuna Nadhif Pohan</title>
 <meta name="description" content="Adatan, an offline habit tracker for Android built with Flutter and SQLite.">
 <link rel="canonical" href="https://alezunadhif.github.io/work/adatan/">
-<meta name="theme-color" content="#15120e">
+<meta name="theme-color" content="#0f1012">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&display=swap">
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top">
@@ -49,19 +50,15 @@
 
     <div class="prose">
       <h2>Why it exists</h2>
-      <p>Most habit trackers treat an account and a sync server as minimum requirements. Adatan starts from the opposite assumption: the data belongs on the phone, and nothing leaves it unless the user exports it. A new install contains zero habits and an empty state, not a preset routine.</p>
-      <p>That constraint shapes the whole app. There is no sign-up, no user profile and no analytics. Backup is a file the user controls, optionally encrypted with a password of their choosing.</p>
+      <p>Most habit trackers require an account and a sync server before they can even be used. Adatan takes the opposite approach: data stays strictly on the device and leaves only when the user chooses to export it. A fresh install starts completely empty with no preset routines, no sign-up flow, no user profile, and no analytics.</p>
 
       <h2>What I built</h2>
-      <p>The daily screen groups habits by morning, midday and evening. Each row has a checkbox, the scheduled time and an optional note. A target card counts down to a date the user names, or hides itself when no target exists. Recovery mode lowers the intensity for a single day without erasing checks that are already there.</p>
-      <p>History shows the current streak, monthly consistency, active days and a heatmap with one dot per day. A separate insight line finds the weakest weekday instead of averaging it away. Backups export as plain JSON or as an AES-256 encrypted file, and both import inside one SQLite transaction.</p>
+      <p>The daily view organizes habits into morning, midday, and evening groups. Each entry pairs a checkbox with its scheduled time and an optional note. A countdown target card appears only when a target date is set, while recovery mode lowers the intensity for a single day without clearing progress already recorded.</p>
+      <p>The history screen tracks the current streak, monthly consistency, total active days, and a daily heatmap, alongside an insight line that highlights the weakest weekday instead of hiding it inside an average. Backups can be exported as plain JSON or as an AES-256 encrypted file, and either format restores atomically inside a single SQLite transaction.</p>
 
       <h2>How it works</h2>
-      <p>Flutter 3.50 and Dart 3, with a single SQLite database. Models are plain Dart classes with manual toMap and fromMap methods; the project avoids build_runner, freezed, json_serializable and isar. Notifications are local, one weekly schedule per habit and weekday, with a fallback to inexact alarms when Android denies exact alarms.</p>
-      <p>The encrypted backup derives a key with PBKDF2-HMAC-SHA256, encrypts with AES-256-CBC and appends a MAC. The interface is Indonesian, while code identifiers and file names are English.</p>
-
-      <h2>What I would change</h2>
-      <p>Adatan is Android only. The notification service is a no-op on other platforms, so an iOS release would need its own scheduling code. Editing a habit sits behind a long press on its card; the management screen covers the same work, so the long press is a shortcut rather than the only path. I would make that easier to find in the next version.</p>
+      <p>Built with Flutter 3.50, Dart 3, and a single local SQLite database. Data models use plain Dart classes with explicit <code>toMap</code> and <code>fromMap</code> methods, deliberately avoiding code generation packages such as <code>build_runner</code>, <code>freezed</code>, <code>json_serializable</code>, and <code>isar</code>. Reminders run as local weekly notifications per habit and weekday, falling back to inexact alarms if Android restricts exact alarm permissions.</p>
+      <p>Encrypted backups derive a key via <code>PBKDF2-HMAC-SHA256</code>, encrypt the payload with <code>AES-256-CBC</code>, and append a message authentication code (MAC) for integrity verification. The interface is written in Indonesian, while code identifiers and file names remain in English.</p>
     </div>
 
     <div class="article-footer">
@@ -74,5 +71,6 @@
     <p>Hand-written HTML and CSS.</p>
   </footer>
 </div>
+<script src="../../bg.js"></script>
 </body>
 </html>

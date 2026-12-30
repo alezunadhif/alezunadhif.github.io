@@ -6,14 +6,15 @@
 <title>Quraniy · Alezuna Nadhif Pohan</title>
 <meta name="description" content="Quraniy, a Quran reader for Android with prayer times from the device location.">
 <link rel="canonical" href="https://alezunadhif.github.io/work/quraniy/">
-<meta name="theme-color" content="#15120e">
+<meta name="theme-color" content="#0f1012">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&display=swap">
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top">
@@ -49,16 +50,13 @@
 
     <div class="prose">
       <h2>Why it exists</h2>
-      <p>Quran apps often bundle the whole text inside the APK, which makes every update heavy. Quraniy reads from a public API and keeps only preferences on the device. Prayer times follow the phone, not a fixed city, because a schedule for Jakarta is wrong in Padang.</p>
+      <p>Many Quran apps bundle the entire text directly inside the APK, making downloads and updates unnecessarily heavy. Quraniy keeps the build lightweight by fetching text from a public API and storing only user preferences on the device. Prayer schedules follow the phone's actual location instead of a hardcoded city, so times stay accurate when travelling across regions.</p>
 
       <h2>What I built</h2>
-      <p>Three sections sit under a bottom navigation bar: Quran, Adzan and Doa. The Quran section lists the surahs and opens a reading screen. The Adzan section asks for location permission at startup and shows the prayer schedule for the current place. Location and calendar choices are stored in SharedPreferences.</p>
+      <p>A bottom navigation bar connects three core sections: Quran, Adzan, and Doa. The Quran tab displays the full list of surahs and opens a dedicated reading screen. The Adzan tab requests location permission at launch to fetch prayer schedules for the user's current area. Selected location and calendar preferences persist locally in <code>SharedPreferences</code>.</p>
 
       <h2>How it works</h2>
-      <p>Kotlin with Android Views and ViewBinding, the Navigation Component for the main tabs, Retrofit and Moshi for both APIs, and LiveData with coroutines for the screen states. A NetworkBoundResource wrapper distinguishes loading, success and failure for each request. Quran text comes from api.alquran.cloud and prayer times from api.myquran.com. Both services are public and need no key.</p>
-
-      <h2>What I would change</h2>
-      <p>There is no offline cache, so every launch depends on the network. The package names are also inconsistent in this snapshot: the Gradle namespace is com.yus.quran while most sources use com.nadhif. I would unify those names, add Room for cached surahs, and raise targetSdk to the current Play requirement.</p>
+      <p>Developed in Kotlin using Android Views with ViewBinding, the Navigation Component for tab routing, Retrofit and Moshi for networking, and LiveData with coroutines for state updates. A <code>NetworkBoundResource</code> wrapper separates loading, success, and error states for every API call. Quran text is served by <code>api.alquran.cloud</code> and prayer schedules by <code>api.myquran.com</code>, both public endpoints requiring no API key.</p>
     </div>
 
     <div class="article-footer">
@@ -71,5 +69,6 @@
     <p>Hand-written HTML and CSS.</p>
   </footer>
 </div>
+<script src="../../bg.js"></script>
 </body>
 </html>

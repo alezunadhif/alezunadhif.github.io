@@ -1,18 +1,18 @@
 /* Alezuna Nadhif, personal site.
-   One stylesheet, no JavaScript.
-   Warm near-black, one serif family, amber used only for interaction
-   and the work index. Fonts: Newsreader (reading) + system sans (meta). */
+   One stylesheet. Inter for every text size, neutral near-black with a single
+   warm accent for interaction and the work index. The canvas paints a quiet
+   glyph field behind the content; it never intercepts input. */
 
 :root {
-  --bg: #15120e;
-  --surface: #1d1914;
-  --fg: #efe7da;
-  --fg-2: #c4b9a8;
-  --muted: #9a8f7e;
-  --border: #2e2820;
-  --accent: #c98a4b;
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+  --bg: #0f1012;
+  --surface: #17191d;
+  --fg: #f0f0ee;
+  --fg-2: #b7b9bd;
+  --muted: #8a8d93;
+  --border: #26282d;
+  --accent: #d9a566;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 *,
@@ -29,12 +29,21 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg-2);
-  font-family: var(--serif);
-  font-size: 1.125rem;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
   line-height: 1.65;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
 
 ::selection {
@@ -86,6 +95,8 @@ a:focus-visible {
 }
 
 .wrap {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 51rem;
   margin: 0 auto;
@@ -104,9 +115,10 @@ a:focus-visible {
 }
 
 .brand {
-  font-family: var(--serif);
-  font-size: 1.125rem;
-  letter-spacing: -0.01em;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--fg);
   text-decoration: none;
 }
@@ -120,6 +132,7 @@ a:focus-visible {
   gap: 1.5rem;
   font-family: var(--sans);
   font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .top nav a {
@@ -138,23 +151,19 @@ a:focus-visible {
 }
 
 .hero h1 {
-  margin: 0 0 1.75rem;
-  max-width: 18ch;
+  margin: 0 0 1.5rem;
+  max-width: 16ch;
   color: var(--fg);
-  font-size: clamp(2.5rem, 7.5vw, 4.5rem);
-  font-weight: 400;
-  line-height: 1.03;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 6.5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   text-wrap: balance;
-}
-
-.hero h1 em {
-  font-style: italic;
 }
 
 .hero p {
   margin: 0;
-  max-width: 34rem;
+  max-width: 36rem;
   text-wrap: pretty;
 }
 
@@ -178,15 +187,15 @@ a:focus-visible {
 .section h2 {
   margin: 0;
   color: var(--fg);
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .section-note {
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
@@ -222,7 +231,8 @@ a:focus-visible {
   grid-area: index;
   color: var(--accent);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -234,10 +244,10 @@ a:focus-visible {
   display: block;
   margin: 0;
   color: var(--fg);
-  font-size: 1.375rem;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 
 .work a:hover .work-title {
@@ -261,7 +271,7 @@ a:focus-visible {
   justify-self: end;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   white-space: nowrap;
 }
 
@@ -285,10 +295,10 @@ a:focus-visible {
 }
 
 .rows .when {
-  padding-top: 0.3rem;
+  padding-top: 0.25rem;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
@@ -296,17 +306,17 @@ a:focus-visible {
 .rows h3 {
   margin: 0;
   color: var(--fg);
-  font-size: 1.1875rem;
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: -0.005em;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
 .rows .org {
   margin: 0.125rem 0 0;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .rows p {
@@ -329,9 +339,8 @@ a:focus-visible {
 .stack h3 {
   margin: 0 0 0.25rem;
   color: var(--fg);
-  font-size: 1rem;
-  font-weight: 400;
-  font-style: italic;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 .stack p {
@@ -345,14 +354,10 @@ a:focus-visible {
 .writing h3 {
   margin: 0 0 0.375rem;
   color: var(--fg);
-  font-size: 1.375rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-}
-
-.writing h3 em {
-  font-style: italic;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
 }
 
 .writing h3 a {
@@ -375,12 +380,13 @@ a:focus-visible {
   align-items: baseline;
   gap: 0.4rem;
   margin-top: 1.5rem;
-  padding: 0.4rem 0.7rem;
+  padding: 0.45rem 0.8rem;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 6px;
   color: var(--fg-2);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -414,7 +420,7 @@ a:focus-visible {
   padding-top: 0.25rem;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .contact dd {
@@ -435,7 +441,7 @@ a:focus-visible {
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .footer p {
@@ -453,7 +459,7 @@ a:focus-visible {
   margin-bottom: 2.5rem;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   text-decoration: none;
 }
 
@@ -465,10 +471,10 @@ a:focus-visible {
   margin: 0 0 1rem;
   max-width: 20ch;
   color: var(--fg);
-  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -476,8 +482,8 @@ a:focus-visible {
   margin: 0 0 2rem;
   max-width: 36rem;
   color: var(--fg-2);
-  font-size: 1.25rem;
-  line-height: 1.55;
+  font-size: 1.1875rem;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
@@ -496,7 +502,7 @@ a:focus-visible {
   padding-top: 0.2rem;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .facts dd {
@@ -520,23 +526,47 @@ a:focus-visible {
   margin-top: 0.625rem;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .prose h2 {
-  margin: 2.5rem 0 0.75rem;
+  margin: 2.75rem 0 0.875rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
   color: var(--fg);
-  font-size: 1.25rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .prose p {
   margin: 0 0 1rem;
-  max-width: 38rem;
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  text-wrap: pretty;
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.72;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
 }
 
 .article-footer {
@@ -557,13 +587,14 @@ a:focus-visible {
   gap: 0.5rem 0.75rem;
   margin: 0 0 1.5rem;
   font-family: var(--sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .book-actions a {
   padding: 0.45rem 0.8rem;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 6px;
   color: var(--fg-2);
   text-decoration: none;
 }
@@ -602,7 +633,7 @@ a:focus-visible {
   max-width: 44rem;
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .book-contents {
@@ -612,9 +643,9 @@ a:focus-visible {
 .book-contents h2 {
   margin: 0 0 1rem;
   color: var(--fg);
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .toc {
@@ -633,13 +664,13 @@ a:focus-visible {
   gap: 1rem;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 .toc .pg {
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
 

@@ -4,7 +4,7 @@ Personal portfolio for Alezuna M. Nadhif Pohan.
 
 Live at [alezunadhif.github.io](https://alezunadhif.github.io/).
 
-Hand-written HTML and CSS. No JavaScript, no build step, no framework. The only external request is a Google Fonts stylesheet for Newsreader.
+Hand-written HTML and CSS, one small canvas script for the animated background, and no build step or framework. The only external request is a Google Fonts stylesheet for Inter.
 
 ## Structure
 
@@ -12,6 +12,7 @@ Hand-written HTML and CSS. No JavaScript, no build step, no framework. The only 
 index.html                  Homepage: work, experience, education, stack, writing, contact
 book/index.html             Book reader and contents
 style.css                   All styles
+bg.js                       Animated glyph background on every page
 assets/cv.pdf               CV served by the download button
 assets/favicon.svg          Typographic favicon
 assets/book/*.pdf           The full book

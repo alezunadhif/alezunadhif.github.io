@@ -6,14 +6,15 @@
 <title>Jayyid · Alezuna Nadhif Pohan</title>
 <meta name="description" content="Jayyid, a daily dhikr and dua app for Android, with a surah index.">
 <link rel="canonical" href="https://alezunadhif.github.io/work/jayyid/">
-<meta name="theme-color" content="#15120e">
+<meta name="theme-color" content="#0f1012">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&display=swap">
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top">
@@ -49,16 +50,13 @@
 
     <div class="prose">
       <h2>Why it exists</h2>
-      <p>Dzikir references are spread across PDFs, websites and printed booklets. Jayyid puts the daily ones in one place and works without a connection, which matters at the mosque or while travelling.</p>
+      <p>Daily dzikir references are often scattered across PDFs, websites, and printed booklets. Jayyid gathers them into a single Android app that runs completely offline, ensuring reliable access at the mosque or while travelling without a stable connection.</p>
 
       <h2>What I built</h2>
-      <p>Five collections: dzikir pagi, dzikir petang, dzikir after prayer, dzikir for any time, and daily dua. A Quran tab lists all 114 surahs with their Indonesian translations. A profile screen closes the set. Each collection is a scrollable list, and the app opens on a simple menu that leads to all of them.</p>
+      <p>The home menu routes directly to five scrollable collections: morning dzikir (dzikir pagi), evening dzikir (dzikir petang), post-prayer dzikir, general dzikir for any time, and daily dua. Alongside those collections, a Quran tab provides an index of all 114 surahs with their Indonesian title translations, and a profile screen completes the navigation flow.</p>
 
       <h2>How it works</h2>
-      <p>Kotlin and Android Views, one Activity per screen, ViewBinding and RecyclerView adapters. The content is bundled as Kotlin data and string arrays, so there is no database and no account. The app runs on Android 5.1 and newer.</p>
-
-      <h2>What I would change</h2>
-      <p>The dzikir screens repeat layout and adapter code. A single list Activity parameterized by collection would remove that duplication. The Quran tab is an index of names and translations, not the full text; adding ayat would need a real data source and a search field.</p>
+      <p>Built with Kotlin and Android Views using one Activity per screen, ViewBinding, and <code>RecyclerView</code> adapters. All readings and metadata are bundled directly as Kotlin data classes and string arrays, removing any dependency on an external database, network connection, or user account. Compatible with Android 5.1 and newer.</p>
     </div>
 
     <div class="article-footer">
@@ -71,5 +69,6 @@
     <p>Hand-written HTML and CSS.</p>
   </footer>
 </div>
+<script src="../../bg.js"></script>
 </body>
 </html>
